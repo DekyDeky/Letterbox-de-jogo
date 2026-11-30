@@ -84,6 +84,19 @@ ALTER TABLE `users`
   MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
+CREATE TABLE IF NOT EXISTS `user_mfa` (
+  `id_user` int(11) NOT NULL,
+  `segredo` varchar(1024) DEFAULT NULL,
+  `ultimo_passo` bigint DEFAULT NULL,
+  `falhas` int unsigned NOT NULL DEFAULT 0,
+  `inicio_janela` bigint NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id_user`),
+  CONSTRAINT `fk_user_mfa_users`
+    FOREIGN KEY (`id_user`)
+    REFERENCES `users` (`id_user`)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
