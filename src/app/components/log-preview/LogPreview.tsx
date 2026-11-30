@@ -29,6 +29,23 @@ export default function LogPreview({log, setLogs}: LogPreviewProps){
                     : ""}
                     </h4>
                 </div>
+                {
+                    log?.data_termino &&
+                    <div>
+                        <h3>Terminou Em</h3>
+                        <h4>{log?.data_termino
+                        ? new Date(log.data_termino).toLocaleDateString("pt-BR")
+                        : ""}
+                        </h4>
+                    </div>
+                }
+                {
+                    log?.nota &&
+                    <div>
+                        <h3>Nota</h3>
+                        <h4>{log?.nota}</h4>
+                    </div>
+                }
                 <div>
                     <h3>Status</h3>
                     <h4>{log.status}</h4>
