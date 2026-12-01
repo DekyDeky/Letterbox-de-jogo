@@ -289,7 +289,7 @@ export async function POST(requisicao: Request) {
   } catch (erro) {
     console.error(erro);
     return NextResponse.json(
-      { erro: "Não foi possível cadastrar o jogo." },
+      { erro: "500: Não foi possível realizar Login" },
       { status: 500 },
     );
   }

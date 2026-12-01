@@ -1,5 +1,5 @@
 'use client'
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import styles from './registrar.module.scss'
 import input from '@/app/styles/input.module.scss'
@@ -14,6 +14,21 @@ export default function Registrar(){
     const navegacao = useRouter();
     const [enviando, setEnviando] = useState(false);
     const [erro, setErro] = useState("");
+
+    
+    useEffect(() => {
+            async function verificarLogin() {
+                const resposta = await fetch("/api/user/me");
+    
+                if (resposta.ok) {
+                    navegacao.push("/");
+                    navegacao.refresh();
+                    return;
+                }
+            }
+    
+            verificarLogin();
+    }, []);
 
     async function enviarFormulario(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();

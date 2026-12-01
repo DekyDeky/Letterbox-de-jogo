@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { useRouter } from "next/navigation";
 import styles from "./login.module.scss";
@@ -21,6 +21,20 @@ export default function Login() {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   const [fator, setFator] = useState<SegundoFator | null>(null);
+
+  useEffect(() => {
+          async function verificarLogin() {
+              const resposta = await fetch("/api/user/me");
+  
+              if (resposta.ok) {
+                  navegacao.push("/");
+                  navegacao.refresh();
+                  return;
+              }
+          }
+  
+          verificarLogin();
+    }, []);
 
   async function enviarFormulario(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -101,55 +115,78 @@ export default function Login() {
           </div>
         </div>
         {fator && (
-          <div className={input.group}>
+          <div className={styles.mfa}>
             {fator.etapa === "cadastro" && (
               <>
-                <p>
+                <p className={styles.description}>
                   Abra o aplicativo autenticador no celular, toque em adicionar
                   uma conta e escaneie o QR Code abaixo.
                 </p>
 
-                <QRCodeSVG
-                  value={
-                    `otpauth://totp/ShelfBox:Conta?secret=${encodeURIComponent(fator.chave)}` +
-                    `&issuer=ShelfBox&algorithm=SHA1&digits=6&period=30`
-                  }
-                  size={220}
-                  marginSize={4}
-                  bgColor="#ffffff"
-                  fgColor="#000000"
-                  title="QR Code para vincular sua conta ShelfBox ao autenticador"
-                />
+                <div className={styles.qrcode}>
+                  <QRCodeSVG
+                    value={
+                      `otpauth://totp/ShelfBox:Conta?secret=${encodeURIComponent(fator.chave)}` +
+                      `&issuer=ShelfBox&algorithm=SHA1&digits=6&period=30`
+                    }
+                    size={220}
+                    marginSize={4}
+                    bgColor="#ffffff"
+                    fgColor="#000000"
+                    title="QR Code para vincular sua conta ShelfBox ao autenticador"
+                  />
 
-                <details>
-                  <summary>Não consigo escanear o QR Code</summary>
-                  <p>
-                    Adicione uma conta por chave manual e selecione “baseada em
-                    tempo”.
-                  </p>
-                  <code style={{ overflowWrap: "anywhere" }}>
-                    {fator.chave}
-                  </code>
-                </details>
+                  <details className={styles.details}>
+                    <summary className={styles.summary}>Não consigo escanear o QR Code</summary>
+                    <p>
+                      Adicione uma conta por chave manual e selecione “baseada em
+                      tempo”.
+                    </p>
+                    <code style={{ overflowWrap: "anywhere" }}>
+                      {fator.chave}
+                    </code>
+                  </details>
+                </div>
               </>
             )}
 
-            <label htmlFor="codigo" className={input.label}>
-              Código de 6 dígitos do aplicativo
-            </label>
-            <input
-              id="codigo"
-              name="codigo"
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={6}
-              pattern="[0-9]{6}"
-              required
-              autoFocus
-              className={`${VT.className} ${input.input}`}
-            />
+            <div className={styles.MFACode}>
+            <div className={input.group}>
+              <label htmlFor="codigo" className={input.label}>
+                Código de 6 dígitos do aplicativo
+              </label>
+              <input
+                id="codigo"
+                name="codigo"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                pattern="[0-9]{6}"
+                required
+                autoFocus
+                className={`${VT.className} ${input.input}`}
+              />
+            </div>
+          
+
+            
+
+                <button
+                type="button"
+                disabled={enviando}
+                onClick={() => {
+                  setFator(null);
+                  setErro("");
+                }}
+                className={`${VT.className} ${input.btn}`}
+              >
+                Voltar
+              </button>
+            </div>
           </div>
+
+          
         )}
 
         {erro && <p role="alert">{erro}</p>}
@@ -157,28 +194,19 @@ export default function Login() {
         <button
           type="submit"
           disabled={enviando}
-          className={`${VT.className} ${input.btn}`}
-        >
-          {fator ? "Confirmar código" : "Continuar"}
-        </button>
-
-        {fator && (
-          <button
-            type="button"
-            disabled={enviando}
-            onClick={() => {
-              setFator(null);
-              setErro("");
-            }}
+          className={`${VT.className} ${input.btn} ${styles.btn}`}
           >
-            Voltar
-          </button>
-        )}
+          {fator ? "Confirmar código" : "Continuar"}
+      </button>
+
+
       </form>
 
-      <a href="/cadastrar" className={input.link}>
-        Criar uma conta
-      </a>
+      {!fator &&
+        <a href="/cadastrar" className={input.link}>
+          Criar uma conta
+        </a>
+      }
     </main>
   );
 }
