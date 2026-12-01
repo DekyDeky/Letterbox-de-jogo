@@ -41,9 +41,9 @@ Documentação dos endpoints da API do **ShelfBox**, sistema de gerenciamento de
 |---|---|---|
 | id_user | number | Identificador único do usuário (fk da tabela usuário) |
 | segredo | string | token de verificação do MFA |
-| ultimo_passo | big int | asfasf |
-| falhas | int | safas |
-| inicio_janela | big int | safsa |
+| ultimo_passo | big int | última informação da janela de tempo para autenticação  |
+| falhas | int | quantidades de falhas até bloquear a conta |
+| inicio_janela | big int | tempo para desbloqueio da conta |
 
 
 ### Log de Jogo (Logs)
