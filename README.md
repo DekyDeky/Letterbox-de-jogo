@@ -32,6 +32,19 @@ Documentação dos endpoints da API do **ShelfBox**, sistema de gerenciamento de
 | username | string | Apelido do usuário (máximo de 50 caracteres) |
 | birth | string | Data de nascimento (`YYYY-MM-DD`) |
 | email | string | E-mail do usuário (máximo de 255 caracteres) |
+| password | string | Senha criptografada (máximo de 255 caracteres |
+| data_criacao | DateTime | Data e Hora que a conta foi criada |
+| foto | string | Caminho da foto do usuário no sistema |
+
+### Autenticação do Usuário (user_mfa)
+| Campo | Tipo | Descrição |
+|---|---|---|
+| id_user | number | Identificador único do usuário (fk da tabela usuário) |
+| segredo | string | token de verificação do MFA |
+| ultimo_passo | big int | asfasf |
+| falhas | int | safas |
+| inicio_janela | big int | safsa |
+
 
 ### Log de Jogo (Logs)
 
@@ -121,6 +134,7 @@ Content-Type: `application/json`
 | email | string | Sim | Formato de e-mail válido |
 | password | string | Sim | Não pode estar vazio após `trim()` |
 | confPassword | string | Sim | Deve ser igual a `password` após `trim()` |
+| foto | string | Não | Se existe e é um arquivo válido |
 
 ### Exemplo de Requisição
 
@@ -168,7 +182,7 @@ Content-Type: `application/json`
 
 ```json
 {
-  "erro": "Não foi possivel realizar login!"
+  "erro": "Não foi possivel realizar Cadastro!"
 }
 ```
 
@@ -400,6 +414,83 @@ Retornada quando o cookie está ausente, expirado ou inválido.
 
 ---
 
+## 6. Deletar Usuário
+
+Deleta a conta do usuário e todos os seus Logs. Por questões de segurança ele não recebe um id como parametro, apenas o pega nos cookies da sessão.
+
+| Informação | Valor |
+|---|---|
+| Método | `DELETE` |
+| Rota | `/api/user/` |
+| Arquivo | `src/app/api/user/route.ts` |
+
+### Resposta – 200 OK
+
+```json
+{
+  mensagem: "Conta excluída com sucesso!"
+}
+```
+
+### Resposta – 401 Unauthorized
+
+Retornada quando o usuário não esta logado.
+
+```json
+{
+  "mensagem": "Você precisa estar logado."
+}
+```
+
+Retornada quando o cookie está ausente, expirado ou inválido.
+
+```json
+{
+  "erro": "Sessão inválida."
+}
+```
+
+Retornado quando informado a senha incorreta.
+
+```json
+{
+  "erro": "Senha incorreta."
+}
+```
+
+
+### Resposta – 400 Bad Request
+
+Usuário não informou uma senha
+
+```json
+{
+  "erro": "Informe sua senha."
+}
+```
+
+### Resposta – 404 Bad Request
+
+Usuário não encontrado no banco de dados
+
+```json
+{
+  "erro": "Usuário não encontrado."
+}
+```
+
+**500 Internal Server Error**
+
+```json
+{
+  "erro": "Não foi possível excluir a conta."
+}
+```
+
+---
+
+
+
 # 🎮 Logs de Jogos
 
 ## 1. Listar Todos os Logs
@@ -435,7 +526,7 @@ Os registros são ordenados pelo identificador `log_id` em ordem decrescente.
 
 ```json
 {
-  "error": "Não foi possivel retornar todos os usuários"
+  "error": "Não foi possivel retornar todos os usuários?"
 }
 ```
 
