@@ -70,7 +70,7 @@ export async function updateUserPassword(id: number, data: Partial<User>): Promi
 }
 
 
-export async function PostUser(user: Omit<User, "id">){
+export async function PostUser(user: Omit<User, "id" | "data_criacao">){
 
     const newPassword = await bcrypt.hash(user.password, saltRounds);
     const dataCriacao = new Date();
