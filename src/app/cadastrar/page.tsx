@@ -14,6 +14,35 @@ export default function Registrar(){
     const navegacao = useRouter();
     const [enviando, setEnviando] = useState(false);
     const [erro, setErro] = useState("");
+    const [fotoPreview, setFotoPreview] = useState<string | null>(null);
+
+    function selecionarFoto(event: React.ChangeEvent<HTMLInputElement>) {
+        const arquivo = event.target.files?.[0];
+
+        if (!arquivo) {
+            setFotoPreview(null);
+            return;
+        }
+
+        // Verifica se é uma imagem
+        if (!arquivo.type.startsWith("image/")) {
+            setErro("Selecione um arquivo de imagem válido.");
+            event.target.value = "";
+            return;
+        }
+
+        // Limita o tamanho para 5 MB
+        if (arquivo.size > 5 * 1024 * 1024) {
+            setErro("A imagem deve ter no máximo 5 MB.");
+            event.target.value = "";
+            return;
+        }
+
+        setErro("");
+
+        const url = URL.createObjectURL(arquivo);
+        setFotoPreview(url);
+    }
 
     
     useEffect(() => {
@@ -41,14 +70,7 @@ export default function Registrar(){
         try {
             const resposta = await fetch("/api/user/cadastrar", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    username: dados.get("username"),
-                    email: dados.get("email"),
-                    birth: dados.get("birth"),
-                    password: dados.get("password"),
-                    confPassword: dados.get("confPassword")
-                })
+                body: dados
             });
 
             if (!resposta.ok) {
@@ -80,6 +102,35 @@ export default function Registrar(){
                     <label htmlFor="email" className={input.label}>E-mail</label>
                     <input type="email" name="email" className={`${VT.className} ${input.input}`}/>
                 </div>
+
+                <div className={`${input.group} ${styles.photoContainer}`}>
+                    <span className={input.label}>Foto de perfil</span>
+                    <label htmlFor="foto" className={styles.photoLabel}>
+                        {fotoPreview ? (
+                            <img
+                                src={fotoPreview}
+                                alt="Pré-visualização da foto de perfil"
+                                className={styles.photoPreview}
+                            />
+                        ) : (
+                            <div className={styles.photoPlaceholder}>
+                                
+                            </div>
+                        )}
+                    </label>
+
+                    <input
+                        type="file"
+                        id="foto"
+                        name="foto"
+                        accept="image/*"
+                        onChange={selecionarFoto}
+                        className={`${VT.className} ${styles.photoInput}`}
+                    />
+
+                    
+                </div>
+
                 <div className={input.group}>
                     <label htmlFor="birth" className={input.label}>Data de Nascimento</label>
                     <input type="date" name="birth" className={`${VT.className} ${input.input}`}/>

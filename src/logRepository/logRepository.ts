@@ -67,3 +67,10 @@ export async function cadastrarJogo(jogo: Omit<Logs, "id">) {
         [jogo.jogo, jogo.data_termino, jogo.ultima_vez, jogo.analise, jogo.nota, jogo.status, jogo.id_user]
     );
 }
+
+export async function deleteAllLogsFromUser(id: number) {
+    await db.query(
+        "DELETE FROM log WHERE id_user = ?",
+        [id]
+    )
+}

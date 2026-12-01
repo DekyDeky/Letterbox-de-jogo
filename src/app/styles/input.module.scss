@@ -50,6 +50,15 @@
     color: black;
 }
 
+.btnDanger {
+    color: var(--crt-red);
+    border: 2px solid var(--crt-red)!important;
+}
+
+.btnDanger:hover {
+    background-color: var(--crt-red)!important;
+}
+
 .link {
     margin-top: 1rem;
     color: var(--font-color);
@@ -59,4 +68,10 @@
 
 .link:hover {
     text-decoration: underline;
+}
+
+.error {
+    color: #d32f2f;
+    text-align: center;
+    margin-top: 10px;
 }

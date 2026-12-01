@@ -1,0 +1,50 @@
+.perfil {
+
+    padding: 2rem;
+    color: var(--font-color);
+
+    .perfilHeader {
+
+        width: 100%;
+        border-bottom: 5px solid var(--font-color);
+        padding: 1rem 0;
+
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+
+        .headerData{
+
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+            
+            .username {
+                font-size: 3rem;
+            }
+        }
+
+        .headerActions {
+            display: flex;
+            gap: 1rem;
+        }
+    }
+
+    .perfilContainer {
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+
+        .data {
+            .label {
+                font-size: 2rem;
+            }
+
+            .info {
+                font-size: 2.5rem;
+            }
+        }
+    }
+}
