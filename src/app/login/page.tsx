@@ -169,27 +169,13 @@ export default function Login() {
               />
             </div>
           
-
-            
-
-                <button
-                type="button"
-                disabled={enviando}
-                onClick={() => {
-                  setFator(null);
-                  setErro("");
-                }}
-                className={`${VT.className} ${input.btn}`}
-              >
-                Voltar
-              </button>
             </div>
           </div>
 
           
         )}
 
-        {erro && <p role="alert">{erro}</p>}
+        {erro && <p role="alert" className={styles.error}>{erro}</p>}
 
         <button
           type="submit"
@@ -199,10 +185,23 @@ export default function Login() {
           {fator ? "Confirmar código" : "Continuar"}
       </button>
 
-
       </form>
 
-      {!fator &&
+      {fator ?
+        <button
+            type="button"
+            disabled={enviando}
+            onClick={() => {
+              setFator(null);
+              setErro("");
+            }}
+            className={`${VT.className} ${input.btn}`}
+          >
+            Voltar
+        </button>
+
+        :
+
         <a href="/cadastrar" className={input.link}>
           Criar uma conta
         </a>

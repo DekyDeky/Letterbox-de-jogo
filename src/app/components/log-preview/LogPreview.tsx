@@ -22,37 +22,33 @@ export default function LogPreview({log, setLogs}: LogPreviewProps){
             </div>
             <div className={styles.logContainer}>
                 <div className={styles.logStats}>
-                <div>
-                    <h3>Última vez Jogado</h3>
-                    <h4>{log?.data_termino
-                    ? new Date(log.ultima_vez).toLocaleDateString("pt-BR")
-                    : ""}
-                    </h4>
-                </div>
-                {
-                    log?.data_termino &&
+                    <div>
+                        <h3>Última vez Jogado</h3>
+                        <h4>{log?.ultima_vez
+                        ? new Date(log.ultima_vez).toLocaleDateString("pt-BR")
+                        : ""}
+                        </h4>
+                    </div>
                     <div>
                         <h3>Terminou Em</h3>
                         <h4>{log?.data_termino
                         ? new Date(log.data_termino).toLocaleDateString("pt-BR")
-                        : ""}
+                        : "Não Especificado"}
                         </h4>
                     </div>
-                }
-                {
-                    log?.nota &&
+     
                     <div>
                         <h3>Nota</h3>
-                        <h4>{log?.nota}</h4>
+                        <h4>{log?.nota ? log?.nota : "Não Especificado"}</h4>
                     </div>
-                }
-                <div>
-                    <h3>Status</h3>
-                    <h4>{log.status}</h4>
+                    
+                    <div>
+                        <h3>Status</h3>
+                        <h4>{log.status}</h4>
+                    </div>
                 </div>
-                </div>
-                <p className={styles.logReview}>{log.analise}</p>
             </div>
+            <p className={styles.logReview}>{log.analise}</p>
             <div className={styles.logButtons}>
                 <Link href={"/editar/" + log.id} className={styles.btn} aria-label="Editar jogo"><BsFillPencilFill /></Link>
                 {/*<Link href={"/deletar/" + log.id} className={styles.btn} aria-label="Excluir jogo"><BsFillTrash3Fill/></Link>*/}

@@ -8,7 +8,7 @@ export async function GET() {
     } catch (error) {
         console.error(error);
         return NextResponse.json(
-            { error: "unhe" },
+            { error: "Não foi possivel retornar todos os usuários" },
             { status: 500 }
         );
     }

@@ -1,20 +1,25 @@
 
 .log {
-        width: 750px;
+        width: 450px;
+        height: 500px;
         
         padding: 1rem;
         border: 2px solid var(--font-color);
         color: var(--font-color);
         border-radius: 25px;
 
+        display: flex;
+        flex-direction: column;
+
         .logHeader{
 
             display: flex;
             align-items: baseline;
             justify-content: space-between;
+            margin-bottom: .5rem;
 
             .logGame {
-                font-size: 2rem;
+                font-size: 2.5rem;
                 text-transform: uppercase;
             }
 
@@ -30,25 +35,36 @@
             margin-top: .5rem;
 
             .logStats {
-                width: 30%;
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+
 
                 div {
                     text-align: left;
-                    margin-bottom: .5rem;
+                    margin-bottom: 1rem;
 
                     h3 {
-                        font-size: 1rem;
+                        font-size: 1.25rem;
                     }
 
                     h4 {
-                        font-size: 1.25rem;
+                        font-size: 1.75rem;
                     }
                 }
             }
-            .logReview {
-                width: 70%;
-                font-size: 1.25rem;
-            }
+        }
+
+        .logReview {
+            width: 95%;
+            height: 100%;
+            margin-bottom: 1rem;
+            font-size: 1.75rem;
+            //background-color: var(--font-color);
+            //color: black;
+            border: 2px solid var(--font-color);
+            min-height: 150px;
+            padding: .5rem;
         }
 
         .logButtons {
@@ -56,6 +72,7 @@
             align-items: center;
             justify-content: flex-end;
             gap: 1.5rem;
+            margin-top: auto;
 
             .btn {
                 background-color: transparent;

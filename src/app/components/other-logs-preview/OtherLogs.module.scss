@@ -1,0 +1,97 @@
+
+.log {
+        width: 450px;
+        height: fit-content;
+        
+        padding: 1rem;
+        border: 2px solid var(--font-color);
+        color: var(--font-color);
+        border-radius: 25px;
+
+        display: flex;
+        flex-direction: column;
+
+        .logHeader{
+
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: .5rem;
+
+            .logGame {
+                font-size: 2.5rem;
+                text-transform: uppercase;
+            }
+
+            h4 {
+                font-size: 2rem;
+            }
+        }
+
+        .logContainer {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-top: .5rem;
+
+            .logStats {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+
+
+                div {
+                    text-align: left;
+                    margin-bottom: 1rem;
+
+                    h3 {
+                        font-size: 1.25rem;
+                    }
+
+                    h4 {
+                        font-size: 1.75rem;
+                    }
+                }
+            }
+        }
+
+        .logReview {
+            width: 95%;
+            height: 100%;
+            margin-bottom: 1rem;
+            font-size: 1.75rem;
+            //background-color: var(--font-color);
+            //color: black;
+            border: 2px solid var(--font-color);
+            min-height: 150px;
+            padding: .5rem;
+        }
+
+        .logButtons {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 1.5rem;
+            margin-top: auto;
+
+            .btn {
+                background-color: transparent;
+                border: 2px solid var(--font-color);
+                color: var(--font-color);
+                border-radius: 5px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                cursor: pointer;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .btn:hover {
+                background-color: var(--font-color);
+                color: black;
+            }
+        }
+    }

@@ -1,3 +1,7 @@
+export type LogWithUser = Logs & {
+    username: string | null;
+};
+
 export type Logs = {
     id: number,
     jogo: string,

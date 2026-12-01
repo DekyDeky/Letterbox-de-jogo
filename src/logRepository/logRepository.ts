@@ -1,12 +1,21 @@
 import db from '@/lib/db';
-import { Logs } from '@/types/Logs';
+import { Logs, LogWithUser } from '@/types/Logs';
 
 export async function selectAllLogs(): Promise<Logs[]> {
     const [rows] = await db.query(
-        "SELECT log_id AS id, jogo, data_termino, analise, nota, status, id_user FROM log ORDER BY log_id DESC"
+        "SELECT log_id AS id, jogo, ultima_vez, data_termino, analise, nota, status, id_user FROM log ORDER BY log_id DESC"
     );
 
     return rows as Logs[];
+}
+
+export async function SelectAllLogsFromOther(id: number) : Promise<Logs[]> {
+    const [rows] = await db.query(
+        "SELECT log.log_id AS id, log.jogo, log.ultima_vez, log.data_termino, log.analise, log.nota, log.status, log.id_user, users.username FROM log LEFT JOIN users ON users.id_user = log.id_user WHERE log.id_user <> ? ORDER BY log.log_id DESC LIMIT 5",
+        [id]
+    );
+    
+    return rows as LogWithUser[];
 }
 
 export async function getLogById(id: number): Promise<Logs | null> {
