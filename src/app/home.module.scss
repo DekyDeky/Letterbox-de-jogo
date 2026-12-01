@@ -22,10 +22,44 @@
     }
 }
 
-.logsTitle {
-    font-size: 3rem;
-    color: var(--font-color);
-    text-transform: uppercase;
-    margin-left: 1.5rem;
+.logHeader {
+    
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    
+    .logsTitle {
+        font-size: 3rem;
+        color: var(--font-color);
+        text-transform: uppercase;
+        margin-left: 1.5rem;
+    }
+    
+    .logSearch {
+        color: var(--font-color);
+        font-size: 2rem;
+        background-color: transparent;
+        border-radius: 15px;
+        border: 2px solid var(--font-color);
+        width: 64px;
+        height: 64px;
+        cursor: pointer;
+    }
+
+    .logSearch:hover {
+        background-color: var(--font-color);
+        color: black;
+    }
 }
-        
+
+.search {
+    flex-direction: row!important;
+    align-items: center;
+    gap: 1rem;
+
+    .input {
+        width: 200px!important;
+        height: 50px;
+    }
+}

@@ -4,12 +4,13 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from "react";
 import styles from './home.module.scss';
+import input from './styles/input.module.scss'
 import { Logs, LogWithUser } from "@/types/Logs";
 import LogPreview from './components/log-preview/LogPreview';
 import OtherLogPreview from './components/other-logs-preview/OtherLogsPreview';
 import ModalConfirm from './components/modal/modalConfirm';
 import { VT323 } from 'next/font/google';
-
+import { FaMagnifyingGlass } from "react-icons/fa6";
 
 const VT = VT323({
     weight: "400",
@@ -73,7 +74,13 @@ export default function Home() {
   return (
     <main className={`${styles.main} ${VT.className}`}>
       <div className={styles.logsContainer}>
-        <h1 className={styles.logsTitle}>Seus Jogos</h1>
+        <div className={styles.logHeader}>
+          <h1 className={styles.logsTitle}>Seus Jogos</h1>
+          <form className={`${input.group} ${styles.search}`}>
+            <input type='text' className={`${input.input} ${styles.input}`}/>
+            <button className={`${styles.logSearch}`}><FaMagnifyingGlass/></button>
+          </form>
+        </div>
         <div className={styles.logs}>
           {
             logs.map((log) => (
@@ -83,7 +90,9 @@ export default function Home() {
         </div>
       </div>
       <div className={styles.lastLogs}>
-        <h1 className={styles.logsTitle}>Últimos Logs</h1>
+        <div className={styles.logHeader}>
+          <h1 className={styles.logsTitle}>Últimos Logs</h1>
+        </div>
         <div className={styles.logs}>
           {
             otherLogs.map((log) => (
